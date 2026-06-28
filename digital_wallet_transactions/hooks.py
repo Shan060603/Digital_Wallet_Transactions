@@ -43,7 +43,11 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Digital Wallet Provider": "public/js/digital_wallet_provider.js",
+	"Digital Wallet Settings": "public/js/digital_wallet_settings.js",
+	"Digital Wallet Transaction": "public/js/digital_wallet_transaction.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -137,13 +141,23 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Digital Wallet Transaction": {
+		"before_insert": "digital_wallet_transactions.events.digital_wallet_transaction.before_insert",
+		"validate": "digital_wallet_transactions.events.digital_wallet_transaction.validate",
+		"on_submit": "digital_wallet_transactions.events.digital_wallet_transaction.on_submit",
+		"on_cancel": "digital_wallet_transactions.events.digital_wallet_transaction.on_cancel",
+	}
+}
+
+fixtures = [
+	{
+		"dt": "DocType",
+		"filters": [
+			["module", "=", "Digital Wallet Transactions"],
+		],
+	}
+]
 
 # Scheduled Tasks
 # ---------------
@@ -246,4 +260,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
